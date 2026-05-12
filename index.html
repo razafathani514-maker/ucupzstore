@@ -1,0 +1,170 @@
+import React from 'react';
+
+export default function UcuppStoreUI() {
+  const whatsappNumber = '6289507181108'; // ganti nomor WA kamu
+
+  const [search, setSearch] = React.useState('');
+
+  const products = [
+    { id: '15269999006', price: 'Rp5.000', category: 'Basic' },
+    { id: '15239793333', price: 'Rp5.000', category: 'Basic' },
+    { id: '15266055557', price: 'Rp5.000', category: 'Basic' },
+    { id: '15374333300', price: 'Rp10.000', category: 'Rare' },
+    { id: '15220929999', price: 'Rp10.000', category: 'Rare' },
+    { id: '15218199990', price: 'Rp10.000', category: 'Rare' },
+    { id: '15220055556', price: 'Rp10.000', category: 'Epic' },
+    { id: '15220222274', price: 'Rp10.000', category: 'Epic' },
+    { id: '15222250222', price: 'Rp10.000', category: 'Epic' },
+  ];
+
+  const [selectedCategory, setSelectedCategory] = React.useState('Semua');
+
+  const filteredProducts = products.filter((item) => {
+    const matchCategory =
+      selectedCategory === 'Semua' || item.category === selectedCategory;
+
+    const matchSearch = item.id.includes(search);
+
+    return matchCategory && matchSearch;
+  });
+
+  return (
+    <div className="min-h-screen bg-[#020b24] text-white p-4">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center py-8">
+          <h1 className="text-5xl font-extrabold tracking-wide">UCUPZSTORE</h1>
+          <h2 className="text-3xl font-bold mt-4">FF ID CANTIK</h2>
+          <p className="text-cyan-400 tracking-[6px] mt-2 text-sm">
+            PENYETOKNYA ID CANTIK
+          </p>
+        </div>
+
+        <div className="flex gap-4 justify-center mb-10 flex-wrap">
+          {['Semua', 'Basic', 'Rare', 'Epic'].map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-8 py-3 rounded-full font-semibold transition ${
+                selectedCategory === category
+                  ? 'bg-cyan-400 text-black shadow-[0_0_20px_#22d3ee]'
+                  : 'bg-[#111827] text-gray-300'
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-6">
+          <h3 className="tracking-[6px] text-gray-300 text-lg">READY STOCK</h3>
+
+          <input
+            type="text"
+            placeholder="Cari ID..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="bg-[#111827] border border-cyan-400 rounded-2xl px-5 py-3 outline-none w-full md:w-72"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+          {filteredProducts.map((item, index) => (
+            <div
+              key={index}
+              className="bg-[#07132d] rounded-3xl p-5 border-t-4 border-green-400 shadow-lg"
+            >
+              <p className="text-gray-400 text-center text-sm mb-2">{item.category.toUpperCase()}</p>
+
+              <h2 className="text-center font-bold text-xl mb-4 break-all">
+                {item.id}
+              </h2>
+
+              <p className="text-yellow-400 text-center text-3xl font-bold mb-5">
+                {item.price}
+              </p>
+
+              <button
+                onClick={() => {
+                  const message = `Halo kak, saya mau beli ID ${item.id} dengan harga ${item.price}`;
+                  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                  window.open(url, '_blank');
+                }}
+                className="w-full bg-gray-200 text-black py-3 rounded-2xl text-2xl font-semibold hover:scale-105 transition"
+              >
+                BELI
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 bg-[#07132d] rounded-3xl p-8 text-center border border-cyan-400">
+          <h2 className="text-3xl font-bold mb-4">Kenapa Harus Beli di LIPZX STORE?</h2>
+
+          <div className="grid md:grid-cols-3 gap-5 mt-8">
+            <div className="bg-[#020b24] rounded-2xl p-5">
+              <h3 className="text-cyan-400 text-xl font-bold mb-2">FAST RESPON</h3>
+              <p className="text-gray-300">Admin aktif dan cepat membalas chat pembeli.</p>
+            </div>
+
+            <div className="bg-[#020b24] rounded-2xl p-5">
+              <h3 className="text-cyan-400 text-xl font-bold mb-2">AMAN</h3>
+              <p className="text-gray-300">Transaksi aman dan terpercaya.</p>
+            </div>
+
+            <div className="bg-[#020b24] rounded-2xl p-5">
+              <h3 className="text-cyan-400 text-xl font-bold mb-2">MURAH</h3>
+              <p className="text-gray-300">Harga ID cantik murah dan berkualitas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 bg-[#07132d] rounded-3xl p-8 border border-cyan-400">
+          <h2 className="text-3xl font-bold text-center mb-8">PAYMENT</h2>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="bg-[#020b24] rounded-2xl p-5 text-center">
+              <h3 className="text-cyan-400 text-xl font-bold mb-3">QRIS</h3>
+              <p className="text-gray-300">Tambahkan gambar QRIS kamu di sini.</p>
+            </div>
+
+            <div className="bg-[#020b24] rounded-2xl p-5 text-center">
+              <h3 className="text-cyan-400 text-xl font-bold mb-3">DANA</h3>
+              <p className="text-gray-300">08989158428</p>
+            </div>
+
+            <div className="bg-[#020b24] rounded-2xl p-5 text-center">
+              <h3 className="text-cyan-400 text-xl font-bold mb-3">OVO / GOPAY</h3>
+              <p className="text-gray-300">089507181108</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 bg-[#07132d] rounded-3xl p-8 border border-cyan-400">
+          <h2 className="text-3xl font-bold text-center mb-8">ADMIN PANEL SIMPLE</h2>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            <input
+              type="text"
+              placeholder="Tambah ID Baru"
+              className="bg-[#020b24] border border-cyan-400 rounded-2xl px-5 py-4 outline-none"
+            />
+
+            <input
+              type="text"
+              placeholder="Tambah Harga"
+              className="bg-[#020b24] border border-cyan-400 rounded-2xl px-5 py-4 outline-none"
+            />
+          </div>
+
+          <button className="mt-6 w-full bg-cyan-400 text-black py-4 rounded-2xl font-bold text-xl hover:scale-105 transition">
+            TAMBAH PRODUK
+          </button>
+        </div>
+
+        <footer className="text-center text-gray-400 mt-12 pb-6">
+          © 2026 UCUPZ STORE• ALL RIGHTS RESERVED
+        </footer>
+      </div>
+    </div>
+  );
+}
